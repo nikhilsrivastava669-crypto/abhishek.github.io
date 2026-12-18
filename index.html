@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Name, Graphic Designer</title>
+<meta name="claude:search" content="Portfolio website for a graphic designer. Visitors browse a filterable gallery of branding, poster, packaging and social media projects, open any project for details, and find an about section and a contact email. Bold Swiss-style typography with colorful sample tiles. Also known as a designer portfolio or design studio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#000;--mute:#555;--accent:#2323ff;--on-accent:#fff;--head:'Archivo','Helvetica Neue',Arial,sans-serif;--body:'Newsreader',Georgia,serif;--pad:clamp(16px,4vw,48px);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--ink:#fff;--mute:#a8a8a8;--accent:#7a7aff;--on-accent:#000;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--ink:#fff;--mute:#a8a8a8;--accent:#7a7aff;--on-accent:#000;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.65 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.wrap{padding:0 var(--pad)}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px var(--pad);border-bottom:2px solid var(--ink);font-family:var(--head);font-weight:700}
+header nav{display:flex;gap:24px}
+header a{text-decoration:none}
+header a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.hero{padding:clamp(32px,6vw,80px) var(--pad) clamp(32px,5vw,64px)}
+h1{margin:0;font-family:var(--head);font-weight:900;font-stretch:62%;font-size:clamp(4rem,16vw,15rem);line-height:.84;letter-spacing:-.02em;overflow-wrap:anywhere}
+.dot{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--accent);margin-left:.06em}
+.lede{max-width:34ch;margin:clamp(20px,3vw,40px) 0 0;font-size:clamp(1.3rem,2.4vw,1.75rem);line-height:1.35}
+section{border-top:2px solid var(--ink);padding:clamp(28px,5vw,64px) var(--pad)}
+h2{margin:0 0 24px;font-family:var(--head);font-weight:800;font-size:clamp(1.75rem,3.5vw,2.5rem);line-height:1.1}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.filters button{font:700 .95rem var(--head);padding:8px 16px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:0}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:40px 24px;grid-auto-flow:dense}
+.tile{grid-column:span var(--span);display:block;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.grid.flat .tile{grid-column:span 4}
+.art{position:relative;height:clamp(220px,30vw,400px);background:var(--a);container-type:inline-size;overflow:hidden}
+.art::after{content:attr(data-g);position:absolute;inset:0;display:grid;place-items:center;font:900 45cqw/.8 var(--head);font-stretch:75%;color:var(--a)}
+.sh-circle{background:radial-gradient(circle closest-side at 50% 50%,var(--b) 0 70%,transparent 70.5%),var(--a)}
+.sh-bars{background:repeating-linear-gradient(90deg,var(--b) 0 10%,var(--a) 10% 20%)}
+.sh-dots{background:radial-gradient(circle closest-side,var(--b) 0 60%,transparent 62%) 0 0/16.66% 33.33%,var(--a)}
+.sh-stripe{background:repeating-linear-gradient(135deg,var(--b) 0 22px,var(--a) 22px 44px)}
+.sh-type::after{color:var(--b);font-size:75cqw}
+.cap{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-family:var(--head);font-weight:700;font-size:1.05rem}
+.cat{margin:0;color:var(--mute);font-size:1rem}
+.tile:hover .tt{text-decoration:underline;text-decoration-thickness:2px}
+.about{display:grid;grid-template-columns:1fr 2fr;gap:24px 48px}
+.about p{margin:0 0 20px;max-width:62ch}
+ul.svc{margin:0;padding:0;list-style:none;font-family:var(--head);font-weight:700}
+ul.svc li{padding:10px 0;border-top:2px solid var(--ink)}
+.mail{display:inline-block;font:800 clamp(1.6rem,6vw,4.5rem)/1.1 var(--head);font-stretch:75%;text-decoration-line:underline;text-decoration-thickness:.08em;text-decoration-color:var(--accent);text-underline-offset:.12em;overflow-wrap:anywhere}
+.social{margin:20px 0 0;color:var(--mute)}
+footer{padding:20px var(--pad);border-top:2px solid var(--ink);color:var(--mute);font-size:1rem}
+dialog{width:min(92vw,760px);max-height:90vh;overflow:auto;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:0}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+.dbody{padding:20px}
+.dtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.dtop h3{margin:0;font:800 1.6rem/1.1 var(--head)}
+.close{font:700 .95rem var(--head);padding:6px 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:0}
+.art.big{height:auto;aspect-ratio:4/3}
+dialog p{margin:12px 0 0}
+@media (max-width:760px){
+ .grid .tile,.grid.flat .tile{grid-column:1/-1}
+ .art{height:68vw}
+ .about{grid-template-columns:1fr}
+ header nav{gap:16px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a href="#top">Your Name</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <h1>Your Name<span class="dot" aria-hidden="true"></span></h1>
+    <p class="lede">Graphic designer making identities, posters and packaging for independent brands.</p>
+  </div>
+
+  <section id="work" aria-labelledby="wh">
+    <h2 id="wh">Selected work</h2>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="about" aria-labelledby="ah">
+    <div class="about">
+      <h2 id="ah">About</h2>
+      <div>
+        <p>I design logos, posters and packaging for small studios, cafés and independent makers. I like a clear idea, strong type, and a small number of colors used well.</p>
+        <p>Every project starts with a conversation about what you want people to feel, then moves quickly to sketches you can react to.</p>
+        <ul class="svc">
+          <li>Brand identity</li>
+          <li>Posters and print</li>
+          <li>Packaging</li>
+          <li>Social media design</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="ch">
+    <h2 id="ch">Start a project</h2>
+    <a class="mail" href="mailto:hello@yourname.com">hello@yourname.com</a>
+    <p class="social">Instagram @yourhandle. Behance and Dribbble links go here.</p>
+  </section>
+</main>
+
+<footer>© 2026 Your Name</footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dbody">
+    <div class="dtop"><h3 id="dt"></h3><button class="close" id="close" type="button">Close</button></div>
+    <div class="art big" id="da"></div>
+    <p id="dm" class="cat"></p>
+    <p id="dd"></p>
+  </div>
+</dialog>
+
+<script>
+// Sample projects. Replace each one with your own work: title, category, year, description.
+const works=[
+ {t:"Harbor Coffee",c:"Branding",y:2026,d:"Logo, color system and cup design for a neighborhood café.",a:"#2323ff",b:"#ffffff",s:"circle",g:"H",span:7},
+ {t:"Night Market",c:"Posters",y:2026,d:"A poster series for a monthly street food market.",a:"#ffd400",b:"#000000",s:"bars",span:5},
+ {t:"Fold Studio",c:"Packaging",y:2025,d:"Packaging for a small-batch stationery brand.",a:"#ff6fae",b:"#2323ff",s:"dots",span:4},
+ {t:"Slow Sundays",c:"Social",y:2025,d:"A template system for a weekly lifestyle newsletter.",a:"#e8381b",b:"#ffffff",s:"type",g:"S",span:4},
+ {t:"Pine & Co.",c:"Branding",y:2025,d:"Identity and signage for a furniture workshop.",a:"#0e7a4b",b:"#e8f5a0",s:"stripe",span:4},
+ {t:"Open Studios",c:"Posters",y:2024,d:"Event poster and program for an artists’ open day.",a:"#cfc9ff",b:"#2323ff",s:"type",g:"O",span:5},
+ {t:"Tin Lantern",c:"Packaging",y:2024,d:"Label and tin design for a tea company.",a:"#000000",b:"#ffd400",s:"circle",g:"T",span:7}
+];
+const grid=document.getElementById('grid'),bar=document.getElementById('filters'),dlg=document.getElementById('dlg');
+const art=w=>`<div class="art sh-${w.s}" style="--a:${w.a};--b:${w.b}" data-g="${w.g||''}"></div>`;
+function render(f){
+  grid.classList.toggle('flat',f!=='All');
+  grid.innerHTML=works.map((w,i)=>({w,i})).filter(o=>f==='All'||o.w.c===f).map(({w,i})=>
+    `<button class="tile" type="button" data-i="${i}" style="--span:${w.span}">${art(w)}<div class="cap"><span class="tt">${w.t}</span><span>${w.y}</span></div><p class="cat">${w.c}</p></button>`).join('');
+  [...bar.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===f));
+}
+['All',...new Set(works.map(w=>w.c))].forEach(c=>{
+  const b=document.createElement('button');b.type='button';b.textContent=c;
+  b.onclick=()=>render(c);bar.appendChild(b);
+});
+render('All');
+grid.addEventListener('click',e=>{
+  const t=e.target.closest('.tile');if(!t)return;
+  const w=works[+t.dataset.i],da=document.getElementById('da');
+  da.className='art big sh-'+w.s;da.style.cssText=`--a:${w.a};--b:${w.b}`;da.dataset.g=w.g||'';
+  document.getElementById('dt').textContent=w.t;
+  document.getElementById('dm').textContent=w.c+', '+w.y;
+  document.getElementById('dd').textContent=w.d;
+  dlg.showModal();
+});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.getElementById('close').onclick=()=>dlg.close();
+</script>
+</body>
+</html>
